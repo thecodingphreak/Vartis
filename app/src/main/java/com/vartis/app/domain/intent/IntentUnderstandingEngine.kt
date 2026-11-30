@@ -82,6 +82,7 @@ class IntentUnderstandingEngine(
 
         val outcome = IntentValidator.evaluate(
             domain = domain,
+            rawExpression = previousIntent?.rawExpression ?: userMessage,
             attributes = mergedAttributes,
             missingAttributeKey = interpretation.missingAttributeKey,
             clarificationPrompt = interpretation.clarificationPrompt,

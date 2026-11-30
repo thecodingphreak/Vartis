@@ -47,8 +47,6 @@ internal object IntentValidator {
                 ?.trim()
                 ?.takeIf { it.isNotEmpty() }
                 ?: "Could you provide more information about $normalizedMissingKey?"
-`
-            .
             return ValidationOutcome.NeedsClarification(
                 ClarificationQuestion(
                     missingAttributeKey = normalizedMissingKey,

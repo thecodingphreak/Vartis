@@ -1,17 +1,14 @@
 package com.vartis.app.ui.components
 
-import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.DateRange
 import androidx.compose.material3.DatePicker
+import androidx.compose.material3.DatePickerDefaults
 import androidx.compose.material3.DatePickerDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -30,10 +27,15 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.vartis.app.domain.model.Deadline
+import com.vartis.app.ui.theme.VartisCard
+import com.vartis.app.ui.theme.VartisEmerald
+import com.vartis.app.ui.theme.VartisTextPrimary
+import com.vartis.app.ui.theme.VartisTextSecondary
 import java.time.Instant
 import java.time.ZoneOffset
 import java.time.format.DateTimeFormatter
 
+/** "Watch until" row: stop watching after a chosen date, or keep watching. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun DeadlineControl(
@@ -44,26 +46,27 @@ fun DeadlineControl(
     var showPicker by remember { mutableStateOf(false) }
 
     Surface(
-        modifier = modifier.fillMaxWidth().clickable { showPicker = true },
-        shape = RoundedCornerShape(16.dp),
-        color = MaterialTheme.colorScheme.surface,
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+        onClick = { showPicker = true },
+        modifier = modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(14.dp),
+        color = androidx.compose.ui.graphics.Color.Transparent,
     ) {
         Row(
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 14.dp),
-            horizontalArrangement = Arrangement.SpaceBetween,
+            modifier = Modifier.fillMaxWidth().padding(vertical = 10.dp),
+            horizontalArrangement = Arrangement.spacedBy(14.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Column {
-                Text("Deadline", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                Text(deadlineLabel(deadline), style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurface)
+            IconTile(VartisIcons.Calendar)
+            Column(Modifier.weight(1f)) {
+                Text("Watch until", style = MaterialTheme.typography.titleSmall, color = VartisTextPrimary)
+                Text(deadlineLabel(deadline), style = MaterialTheme.typography.bodySmall, color = VartisTextSecondary)
             }
             if (deadline is Deadline.On) {
                 IconButton(onClick = { onDeadlineChange(Deadline.None) }) {
-                    Icon(Icons.Default.Close, contentDescription = "Clear deadline", tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Icon(VartisIcons.Close, contentDescription = "Clear date", tint = VartisTextSecondary, modifier = Modifier.size(18.dp))
                 }
             } else {
-                Icon(Icons.Default.DateRange, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text("Set date", style = MaterialTheme.typography.labelMedium, color = VartisEmerald)
             }
         }
     }
@@ -82,16 +85,17 @@ fun DeadlineControl(
                         onDeadlineChange(Deadline.On(date))
                     }
                     showPicker = false
-                }) { Text("Set") }
+                }) { Text("Set", color = VartisEmerald) }
             },
-            dismissButton = { TextButton(onClick = { showPicker = false }) { Text("Cancel") } },
+            dismissButton = { TextButton(onClick = { showPicker = false }) { Text("Cancel", color = VartisTextSecondary) } },
+            colors = DatePickerDefaults.colors(containerColor = VartisCard),
         ) {
-            DatePicker(state = datePickerState)
+            DatePicker(state = datePickerState, colors = DatePickerDefaults.colors(containerColor = VartisCard))
         }
     }
 }
 
 fun deadlineLabel(deadline: Deadline): String = when (deadline) {
-    is Deadline.None -> "No deadline"
-    is Deadline.On -> deadline.date.format(DateTimeFormatter.ofPattern("MMM d, yyyy"))
+    is Deadline.None -> "Until the announcement is found"
+    is Deadline.On -> "Until " + deadline.date.format(DateTimeFormatter.ofPattern("MMM d, yyyy"))
 }

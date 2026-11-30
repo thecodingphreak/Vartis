@@ -1,56 +1,47 @@
 package com.vartis.app.ui.theme
 
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
-import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.graphics.Color
 
-private val LightColors = lightColorScheme(
-    primary = VartisAccent,
-    onPrimary = VartisAccentOn,
-    primaryContainer = VartisInk,
-    onPrimaryContainer = VartisSurfaceLight,
+private val VartisColors = darkColorScheme(
+    primary = VartisEmerald,
+    onPrimary = VartisOnEmerald,
+    primaryContainer = VartisEmeraldTint,
+    onPrimaryContainer = VartisEmerald,
+    secondary = VartisEmeraldDeep,
+    onSecondary = VartisOnEmerald,
+    tertiary = VartisAmber,
 
-    background = VartisBackgroundLight,
-    onBackground = VartisInk,
+    background = VartisBackground,
+    onBackground = VartisTextPrimary,
 
-    surface = VartisSurfaceLight,
-    onSurface = VartisInk,
-    surfaceVariant = VartisBackgroundLight,
-    onSurfaceVariant = VartisInkVariant,
+    surface = VartisCard,
+    onSurface = VartisTextPrimary,
+    surfaceVariant = VartisElevated,
+    onSurfaceVariant = VartisTextSecondary,
+    surfaceContainerLowest = VartisBackground,
+    surfaceContainerLow = VartisCard,
+    surfaceContainer = VartisCard,
+    surfaceContainerHigh = VartisElevated,
+    surfaceContainerHighest = VartisElevated,
+    surfaceTint = Color.Transparent,
+    inverseSurface = VartisTextPrimary,
+    inverseOnSurface = VartisBackground,
 
-    outline = VartisOutlineLight,
-    error = VartisErrorLight,
+    outline = VartisBorder,
+    outlineVariant = VartisBorder,
+    error = VartisDanger,
+    onError = VartisOnEmerald,
+    scrim = Color.Black,
 )
 
-private val DarkColors = darkColorScheme(
-    primary = VartisAccent,
-    onPrimary = VartisAccentOn,
-    primaryContainer = VartisSurfaceDark,
-    onPrimaryContainer = VartisOnDark,
-
-    background = VartisBackgroundDark,
-    onBackground = VartisOnDark,
-
-    surface = VartisSurfaceDark,
-    onSurface = VartisOnDark,
-    surfaceVariant = VartisSurfaceDark,
-    onSurfaceVariant = VartisOnDarkVariant,
-
-    outline = VartisOutlineDark,
-    error = VartisErrorDark,
-)
-
+/** Vartis ships a single dark design; it intentionally ignores the system theme. */
 @Composable
-fun VartisTheme(
-    darkTheme: Boolean = isSystemInDarkTheme(),
-    content: @Composable () -> Unit,
-) {
-    val colors = if (darkTheme) DarkColors else LightColors
-
+fun VartisTheme(content: @Composable () -> Unit) {
     MaterialTheme(
-        colorScheme = colors,
+        colorScheme = VartisColors,
         typography = VartisTypography,
         content = content,
     )
